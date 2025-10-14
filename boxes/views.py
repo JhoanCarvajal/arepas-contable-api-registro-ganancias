@@ -17,14 +17,14 @@ class BoxControlsViewSet(viewsets.ModelViewSet):
         box_id = self.request.query_params.get('box_id')
         if box_id is None:
             if self.request.user.is_superuser:
-                return BoxControls.objects.all()
+                return BoxControls.objects.all().order_by('-date')
             if getattr(settings, 'DEBUG', False):
-                return BoxControls.objects.all()
+                return BoxControls.objects.all().order_by('-date')
             return BoxControls.objects.none() # Return empty queryset if no box_id is provided
-        queryset = BoxControls.objects.filter(box_id=box_id)
+        queryset = BoxControls.objects.filter(box_id=box_id).order_by('-date')
         only_deleted = self.request.query_params.get('only_deleted')
         if only_deleted is not None:
-            queryset = BoxControls.objects.filter(deletedAt__isnull=True) # Ensure filter is applied here too
+            queryset = BoxControls.objects.filter(deletedAt__isnull=True).order_by('-date') # Ensure filter is applied here too
         return queryset
 
     def destroy(self, request, *args, **kwargs):
