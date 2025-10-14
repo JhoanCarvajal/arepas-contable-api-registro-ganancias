@@ -24,7 +24,7 @@ class BoxControlsViewSet(viewsets.ModelViewSet):
         queryset = BoxControls.objects.filter(box_id=box_id).order_by('-date')
         only_deleted = self.request.query_params.get('only_deleted')
         if only_deleted is not None:
-            queryset = BoxControls.objects.filter(deletedAt__isnull=True).order_by('-date') # Ensure filter is applied here too
+            queryset = queryset.filter(deletedAt__isnull=True) # Ensure filter is applied here too
         return queryset
 
     def destroy(self, request, *args, **kwargs):
